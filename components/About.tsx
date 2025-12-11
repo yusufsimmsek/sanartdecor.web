@@ -2,12 +2,38 @@
 
 import { motion } from "framer-motion"
 import { useInView } from "framer-motion"
-import { useRef } from "react"
+import { useEffect, useRef, useState } from "react"
 import { Quote } from "lucide-react"
+
+const aboutImages = [
+  "/ABOUT1.jpg",
+  "/ABOUT2.jpg",
+  "/about3.jpg",
+  "/about5.jpg",
+  "/about6.jpg",
+  "/about7.jpg",
+]
 
 export default function About() {
   const ref = useRef(null)
   const isInView = useInView(ref, { once: true, margin: "-100px" })
+  const [currentIndex, setCurrentIndex] = useState(0)
+  const [disableTransition, setDisableTransition] = useState(false)
+
+  // Clone first slide to the end for seamless wrap without visible "jump".
+  const slides = [...aboutImages, aboutImages[0]].filter(Boolean) as string[]
+
+  useEffect(() => {
+    if (!isInView) return
+    if (aboutImages.length <= 1) return
+
+    // First image stays visible for 4 seconds, then advances one-by-one.
+    const interval = setInterval(() => {
+      setCurrentIndex((prev) => prev + 1)
+    }, 4000)
+
+    return () => clearInterval(interval)
+  }, [isInView])
 
   return (
     <section
@@ -22,15 +48,43 @@ export default function About() {
             initial={{ opacity: 0, x: -50 }}
             animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: -50 }}
             transition={{ duration: 0.8 }}
-            className="relative h-[400px] md:h-[500px] rounded-2xl overflow-hidden shadow-lg"
+            className="relative rounded-3xl bg-white/70 backdrop-blur-md ring-1 ring-black/5 shadow-sm p-2 md:p-3"
           >
-            <div
-              className="absolute inset-0 bg-cover bg-center"
-              style={{
-                backgroundImage:
-                  "url(https://source.unsplash.com/800x600/?workshop,atelier,art,decor)",
-              }}
-            />
+            <div className="overflow-hidden rounded-2xl bg-white">
+              <motion.div
+                className="flex h-[320px] md:h-[420px] lg:h-[520px] transform-gpu will-change-transform"
+                animate={isInView ? { x: `-${currentIndex * 100}%` } : { x: "0%" }}
+                transition={
+                  disableTransition
+                    ? { duration: 0 }
+                    : { duration: 0.8, ease: "easeInOut", type: "tween" }
+                }
+                onAnimationComplete={() => {
+                  // If we've moved to the cloned last slide, instantly jump back to real first slide.
+                  if (currentIndex === aboutImages.length) {
+                    setDisableTransition(true)
+                    setCurrentIndex(0)
+                    // Re-enable transition on next paint.
+                    requestAnimationFrame(() => setDisableTransition(false))
+                  }
+                }}
+              >
+                {slides.map((src, idx) => (
+                  <div
+                    key={`${src}-${idx}`}
+                    className="relative min-w-full h-full flex items-center justify-center bg-white"
+                  >
+                    <img
+                      src={src}
+                      alt={`SanArt Decor Hakkımızda Görsel ${idx + 1}`}
+                      className="w-full h-full object-contain block"
+                      loading={idx < 2 ? "eager" : "lazy"}
+                      decoding="async"
+                    />
+                  </div>
+                ))}
+              </motion.div>
+            </div>
           </motion.div>
 
           {/* Text Content */}
