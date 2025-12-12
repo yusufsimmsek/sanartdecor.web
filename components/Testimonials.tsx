@@ -80,7 +80,7 @@ export default function Testimonials() {
                     ))}
                   </div>
                   <p className="text-lg text-gray-600 italic mb-6 leading-relaxed">
-                    "{testimonial.comment}"
+                    &ldquo;{testimonial.comment}&rdquo;
                   </p>
                   <p className="font-semibold text-primary">
                     — {testimonial.name}

@@ -94,7 +94,7 @@ export default function About() {
             transition={{ duration: 0.8, delay: 0.2 }}
           >
             <h2 className="font-serif text-4xl md:text-5xl font-bold text-primary mb-6">
-              SanArt Decor'un Hikayesi
+              SanArt Decor&apos;un Hikayesi
             </h2>
             <div className="space-y-4 text-gray-600 leading-relaxed">
               <p>
@@ -120,7 +120,7 @@ export default function About() {
               <div className="flex items-start gap-4">
                 <Quote className="h-6 w-6 text-primary flex-shrink-0 mt-1" />
                 <p className="italic text-gray-800 text-lg font-serif">
-                  "Her anınıza renk katması dileğiyle, SanArt'la kalın."
+                  &quot;Her anınıza renk katması dileğiyle, SanArt&apos;la kalın.&quot;
                 </p>
               </div>
             </motion.div>
